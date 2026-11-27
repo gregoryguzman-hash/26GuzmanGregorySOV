@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Tiempo Real - SOV</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
+        .candado { background: #1e293b; color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .kpis { display: flex; gap: 15px; margin-bottom: 20px; }
+        .card { background: #fff; padding: 15px; border-radius: 8px; flex: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #0f172a; color: white; }
+    </style>
+</head>
+<body>
+    <div class="candado">
+        <strong>Estudiante:</strong> {{ nombre_estudiante }} |
+        <strong>N° Orden:</strong> {{ numero_orden }} |
+        <strong>IP Pública EC2:</strong> {{ ip_publica }} |
+        <strong>Consulta Python:</strong> {{ hora_consulta }}
+    </div>
+
+    <h2>Indicadores Clave (KPIs)</h2>
+    <div class="kpis">
+        <div class="card"><h4>Total Registros</h4><p>{{ total_registros }}</p></div>
+        <div class="card"><h4>Suma Total</h4><p>{{ suma_total }}</p></div>
+        <div class="card"><h4>Promedio</h4><p>{{ promedio_monto }}</p></div>
+        <div class="card"><h4>Valor Máximo</h4><p>{{ maximo_monto }}</p></div>
+    </div>
+
+    <h3>Resumen Agrupado por Categoría</h3>
+    <table>
+        <tr><th>Categoría</th><th>Total Acumulado</th></tr>
+        {% for item in agrupacion %}
+        <tr><td>{{ item['Categoría'] }}</td><td>{{ item['Monto_Total'] }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Datos en Vivo desde Google Sheets</h3>
+    <table>
+        <tr>{% for col in columnas %}<th>{{ col }}</th>{% endfor %}</tr>
+        {% for fila in registros %}
+        <tr>{% for col in columnas %}<td>{{ fila[col] }}</td>{% endfor %}</tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
